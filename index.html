@@ -3241,11 +3241,12 @@
  const tourStops = allStops.filter((s) => s.tourKey === targetTourKey);
  const rep = tourStops.filter((s) => typeof s.attendance === 'number' && !Number.isNaN(s.attendance));
  const sumAtt = rep.reduce((sum, s) => sum + s.attendance, 0);
+ const repShows = rep.reduce((sum, s) => sum + Number(s.nights || 1), 0);
  const sumShows = tourStops.reduce((sum, s) => sum + Number(s.nights || 1), 0);
  const tourLabel = getTourDisplayName(targetTourKey);
 
  headerTitle = tourLabel.toUpperCase();
- pillSubtitle = `${rep.length}/${tourStops.length} REPORTED STOPS · ${sumShows} ${sumShows === 1 ? 'SHOW' : 'SHOWS'}`;
+ pillSubtitle = `${repShows}/${sumShows} ${sumShows === 1 ? 'SHOW' : 'SHOWS'}`;
  stripSummary = `TOTAL ATTENDANCE: ${rep.length > 0 ? `${formatCommaNumber(sumAtt)} FANS` : 'NONE'}`;
  filename = `baemon-tour-${slugifyFilenamePart(targetTourKey)}.png`;
 
